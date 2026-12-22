@@ -1,0 +1,808 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+.rx-typography-color {
+  color: var(--rx-typography-color) !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rx-typography-bold {
+  font-weight: 800 !important;
+}
+
+/* Patient demographics must remain legible in every supported script. */
+.rx-patient-demographics-emphasis {
+  font-weight: 900 !important;
+  font-synthesis: weight;
+}
+
+/* Some system Arabic-script fallback fonts have no real 900 face. Give only
+   the requested patient labels and values a subtle, print-safe reinforcement. */
+[dir="rtl"] .rx-patient-demographics-emphasis {
+  -webkit-text-stroke: 0.12px currentColor;
+}
+
+:root {
+  /* Light Mode Variables */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger-color: #ef4444;
+  --success-color: #10b981;
+  --border-color: #e5e7eb;
+  --doctorya-primary: #00b4d8;
+  --doctorya-secondary: #0077b6;
+  --doctorya-dark: #03045e;
+  --doctorya-danger: #e63946;
+  --doctorya-soft-border: #caf0f8;
+  --doctorya-muted: #6c757d;
+  --doctorya-header-control-bg: rgba(255, 255, 255, 0.12);
+  --doctorya-header-control-hover: rgba(255, 255, 255, 0.20);
+  --doctorya-header-control-border: rgba(255, 255, 255, 0.16);
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.doctorya-header {
+  background: linear-gradient(135deg, var(--doctorya-secondary) 0%, var(--doctorya-primary) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 34px rgba(0, 119, 182, 0.24);
+}
+
+.doctorya-header-control {
+  background: var(--doctorya-header-control-bg);
+  color: #fff;
+  border: 0;
+}
+
+.doctorya-header-control:hover,
+.doctorya-header-control:focus-visible {
+  background: var(--doctorya-header-control-hover);
+}
+
+.doctorya-header-surface {
+  background: var(--doctorya-header-control-bg);
+  border: 1px solid var(--doctorya-header-control-border);
+  color: #fff;
+}
+
+.doctorya-sidebar {
+  background-color: var(--doctorya-secondary);
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(0, 180, 216, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+}
+
+.doctorya-sidebar-brand {
+  background: linear-gradient(135deg, rgba(3, 4, 94, 0.36), rgba(0, 180, 216, 0.20));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.doctorya-sidebar-nav {
+  color: rgba(255, 255, 255, 0.80);
+  border: 1px solid transparent;
+}
+
+.doctorya-sidebar-nav:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.doctorya-sidebar-nav.is-active {
+  background: var(--doctorya-primary);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(0, 180, 216, 0.28);
+}
+
+.doctorya-card,
+.doctorya-card-lg {
+  background: #fff;
+  border: 1px solid var(--doctorya-soft-border);
+  box-shadow: 0 4px 6px rgba(0, 180, 216, 0.05);
+}
+
+.doctorya-card { border-radius: 16px; }
+.doctorya-card-lg { border-radius: 20px; }
+.doctorya-card-interactive:hover { border-color: var(--doctorya-primary); }
+
+.dark .doctorya-card,
+.dark .doctorya-card-lg {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(0, 180, 216, 0.22);
+  box-shadow: none;
+}
+
+.dark {
+  /* Dark Mode Variables */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --primary-color: #60a5fa;
+  --primary-hover: #93c5fd;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode Gradient Background */
+.dark body {
+  background: linear-gradient(to bottom right, #0f172a, #1e293b);
+  background-attachment: fixed;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Hybrid RTL Support */
+.rtlText {
+  direction: rtl;
+  text-align: right;
+}
+
+.ltrInline {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+  display: inline-block;
+}
+
+.screen-only {
+  display: block;
+}
+
+.print-only {
+  display: none;
+}
+
+/* A5 measurement rules also run while the hidden print layout is measured on screen. */
+.print-measure-root.print-size-a5 .print-medicine-details {
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  column-gap: 6px !important;
+}
+
+.print-measure-root.print-size-a5 .print-medicine-details > :nth-child(1),
+.print-measure-root.print-size-a5 .print-medicine-details > :nth-child(3),
+.print-measure-root.print-size-a5 .print-medicine-details > :nth-child(6) {
+  display: none !important;
+}
+
+.print-measure-root.print-size-a5 .print-medicine-frequency {
+  grid-column: 1 !important;
+  padding-inline-start: 0 !important;
+}
+
+.print-measure-root.print-size-a5 .print-medicine-instruction {
+  grid-column: 2 !important;
+  min-width: 0 !important;
+}
+
+.print-measure-root.print-size-a5 .print-medicine-quantity {
+  grid-column: 3 !important;
+}
+
+@media print {
+  /* Use screen-only/print-only to prevent UI leakage into print output */
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  #root *:not(#prescription-print-template):not(#prescription-print-template *):not(#standard-prescription-print-template):not(#standard-prescription-print-template *):not(:has(#prescription-print-template)):not(:has(#standard-prescription-print-template)) {
+    display: none !important;
+  }
+
+  /* Show Print Template Only */
+  #prescription-print-template,
+  #prescription-print-template *,
+  #standard-prescription-print-template,
+  #standard-prescription-print-template * {
+    visibility: visible !important;
+  }
+
+  #prescription-print-template,
+  #standard-prescription-print-template {
+    display: block !important;
+  }
+
+  /* Ensure print template header is explicitly visible */
+  #prescription-print-template header,
+  #standard-prescription-print-template header {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  #prescription-print-template {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  #standard-prescription-print-template {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  /* Hide Screen UI Elements completely to avoid layout issues */
+  /* REMOVE header from this list to avoid hiding the print template header */
+  .no-print, nav, aside, button, .rx-sheet, #root > header {
+    display: none !important;
+  }
+  
+  /* Fallback: Hide common app layout containers by class if possible */
+  .app-layout, .main-content, .sidebar {
+     display: none !important;
+  }
+
+  @page {
+    size: auto;
+    margin: 0; /* Critical: Remove browser print margins */
+  }
+
+  :root {
+    /* Force Light Mode Variables in Print */
+    --bg-primary: #ffffff !important;
+    --bg-secondary: #f3f4f6 !important;
+    --text-primary: #111827 !important;
+    --text-secondary: #4b5563 !important;
+    --primary-color: #2563eb !important;
+    --primary-hover: #1d4ed8 !important;
+    --danger-color: #ef4444 !important;
+    --success-color: #10b981 !important;
+    --border-color: #e5e7eb !important;
+  }
+
+  body, html {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow: hidden !important; /* Prevent scrollbars triggering extra pages */
+  }
+
+  html:has(#standard-prescription-print-template),
+  body:has(#standard-prescription-print-template),
+  html:has(#prescription-print-template),
+  body:has(#prescription-print-template) {
+    overflow: visible !important;
+  }
+
+  /* Override any dark mode classes */
+  .dark body {
+    background: white !important;
+  }
+
+  .dark .dark\:bg-gray-800,
+  .dark .dark\:bg-gray-700,
+  .dark .dark\:bg-gray-900,
+  .dark .dark\:text-white,
+  .dark .dark\:text-gray-300 {
+    color: black !important;
+    border-color: #e5e7eb !important;
+  }
+
+  #prescription-paper {
+    box-shadow: none !important;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Multi-page Print Support */
+  .print-page {
+    position: relative;
+    width: var(--print-page-width, 210mm) !important;
+    height: auto !important;
+    min-height: var(--print-page-height, 297mm) !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    margin: 0;
+    padding: 0; /* Remove padding from page container, handle in inner frame */
+    background: white;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    page-break-inside: auto;
+    break-inside: auto;
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-page:not(:last-child) {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    height: auto !important;
+    min-height: var(--print-page-height, 297mm) !important;
+  }
+
+  /* Exclude measurement shells from page break logic */
+  .print-measure-shell {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  
+  /* Inner frame needs to handle padding */
+  .print-page > .border-frame {
+    padding: 16px !important; /* Safe print padding */
+    padding-bottom: 8px !important;
+    box-sizing: border-box !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: visible !important;
+    border: 0 !important;
+    margin: 3mm !important;
+  }
+
+  #standard-prescription-print-template .print-page {
+    height: auto !important;
+    min-height: var(--print-page-height, 297mm) !important;
+    max-height: none !important;
+    overflow: visible !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  #standard-prescription-print-template .print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  #standard-prescription-print-template .print-page > .border-frame {
+    height: auto !important;
+    min-height: var(--print-page-height, 297mm) !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  #standard-prescription-print-template .print-main-grid,
+  #standard-prescription-print-template .print-left-panel,
+  #standard-prescription-print-template .print-medicine-panel,
+  #standard-prescription-print-template .print-medicine-list {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  #standard-prescription-print-template .print-medicine-list {
+    min-height: 0 !important;
+  }
+
+  #prescription-print-template .print-medicine-row,
+  #standard-prescription-print-template .print-medicine-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-footer-block {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-advice-title {
+    direction: inherit;
+    text-align: start;
+  }
+
+  .print-design-root {
+    width: var(--print-page-width, 210mm) !important;
+    min-width: var(--print-page-width, 210mm) !important;
+    overflow: visible !important;
+  }
+
+  .flow-print-sheet {
+    position: relative;
+    width: var(--print-page-width, 210mm);
+    min-height: var(--print-page-height, 297mm);
+    box-sizing: border-box;
+    padding: 10mm 11mm 8mm;
+    overflow: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-size-a5 .flow-print-sheet {
+    padding: 7mm 7mm 6mm;
+  }
+
+  .flow-print-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .flow-print-medicine,
+  .flow-print-signature,
+  .flow-print-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .flow-print-block {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .print-size-a5 .prescription-smart-header {
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .print-size-a5 .border-frame {
+    padding: 10px !important;
+  }
+
+  .print-size-a5 .print-main-grid {
+    gap: 12px !important;
+  }
+
+  .print-size-a5 .print-left-panel {
+    width: 29% !important;
+    padding-inline-end: 9px !important;
+    gap: 10px !important;
+  }
+
+  .print-size-a5 .print-patient-fields {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .print-size-a5 .print-patient-fields > :first-child {
+    flex-basis: 100% !important;
+  }
+
+  .print-size-a5 .print-patient-divider {
+    display: none !important;
+  }
+
+  .print-size-a5 .print-medicine-details {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    column-gap: 6px !important;
+  }
+
+  .print-size-a5 .print-medicine-details > :nth-child(1),
+  .print-size-a5 .print-medicine-details > :nth-child(3),
+  .print-size-a5 .print-medicine-details > :nth-child(6) {
+    display: none !important;
+  }
+
+  .print-size-a5 .print-medicine-frequency {
+    grid-column: 1 !important;
+    padding-inline-start: 0 !important;
+  }
+
+  .print-size-a5 .print-medicine-instruction {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+  }
+
+  .print-size-a5 .print-medicine-quantity {
+    grid-column: 3 !important;
+  }
+
+  .print-size-a5 .clinical-header-grid {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .print-size-a5 .clinical-header-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .print-size-a5 .clinical-patient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .print-size-a5 .clinical-patient-name {
+    grid-column: 1 / -1;
+  }
+
+  .print-size-a5 .clinical-vitals-grid,
+  .print-size-a5 .pulse-vitals-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .print-size-a5 .clinical-vitals-grid > :not([hidden]) ~ :not([hidden]) {
+    border-inline-start-width: 0 !important;
+  }
+
+  .print-size-a5 .clinical-summary-grid,
+  .print-size-a5 .signature-clinical-grid,
+  .print-size-a5 .pulse-clinical-grid,
+  .print-size-a5 .pulse-identity-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .print-size-a5 .clinical-medicine-row,
+  .print-size-a5 .pulse-medicine-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .print-size-a5 .clinical-medicine-meta,
+  .print-size-a5 .pulse-medicine-meta {
+    gap: 8px;
+  }
+
+  .print-size-a5 .signature-header-grid,
+  .print-size-a5 .pulse-header-grid {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    gap: 14px;
+  }
+
+  .print-size-a5 .signature-patient-grid,
+  .print-size-a5 .pulse-patient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .print-size-a5 .signature-patient-grid > :first-child {
+    display: none;
+  }
+
+  .print-size-a5 .signature-patient-grid > :nth-child(2),
+  .print-size-a5 .pulse-patient-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .print-size-a5 .signature-rx-heading,
+  .print-size-a5 .signature-medicine-row {
+    grid-template-columns: 28px minmax(0, 1fr) 56px;
+  }
+
+  .print-size-a5 .signature-footer-grid,
+  .print-size-a5 .pulse-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .print-size-a5 .signature-clinical-copy {
+    columns: 1;
+  }
+
+  .print-size-a5 .pulse-content {
+    padding-inline-start: 5mm;
+  }
+
+  .pulse-cross-pattern {
+    background-image:
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0),
+      linear-gradient(#0b5d6b 0 0);
+    background-position:
+      12px 0,
+      0 12px,
+      60px 0,
+      48px 12px,
+      12px 48px,
+      0 60px,
+      60px 48px,
+      48px 60px;
+    background-repeat: no-repeat;
+    background-size:
+      24px 48px,
+      48px 24px,
+      24px 48px,
+      48px 24px,
+      24px 48px,
+      48px 24px,
+      24px 48px,
+      48px 24px;
+  }
+
+  /* Ensure table headers repeat */
+  thead {
+    display: table-header-group;
+  }
+  tfoot {
+    display: table-footer-group;
+  }
+
+  /* --------------------------------------------------------- */
+  /* PRINT CONTRAST BOOST (User Requested) */
+  /* --------------------------------------------------------- */
+  
+  /* Target the print template specifically to avoid side effects */
+  #prescription-print-template {
+    color: #000 !important;
+    /* Base weight bump for better legibility */
+    font-weight: 500 !important;
+  }
+
+  #prescription-print-template .print-header h1 {
+    font-size: 1.6rem !important;
+  }
+
+  #prescription-print-template .print-header-subline {
+    font-size: 1.2rem !important;
+  }
+
+  #prescription-print-template .print-header-desc {
+    font-size: 0.8rem !important;
+  }
+
+  #prescription-print-template .print-left-col-text {
+    font-size: 0.8rem !important;
+  }
+
+  /* Darken all gray text to black */
+  #prescription-print-template .text-gray-300,
+  #prescription-print-template .text-gray-400,
+  #prescription-print-template .text-gray-500,
+  #prescription-print-template .text-gray-600,
+  #prescription-print-template .text-gray-700,
+  #prescription-print-template .text-gray-800,
+  #prescription-print-template .text-gray-900 {
+    color: #000 !important;
+  }
+
+  /* Handle opacity-based lightness (like watermark) */
+  #prescription-print-template .opacity-60 {
+    opacity: 1 !important;
+    color: #444 !important; /* Keep watermark slightly distinct but legible */
+  }
+
+  /* Boldness Boost */
+  #prescription-print-template .font-medium {
+    font-weight: 600 !important;
+  }
+  #prescription-print-template .font-semibold {
+    font-weight: 700 !important;
+  }
+  #prescription-print-template .font-bold {
+    font-weight: 800 !important;
+  }
+
+  /* Border Contrast & Thickness Boost */
+  #prescription-print-template .border-gray-100,
+  #prescription-print-template .border-gray-200,
+  #prescription-print-template .border-gray-300,
+  #prescription-print-template .border-gray-400,
+  #prescription-print-template .border-gray-500,
+  #prescription-print-template .border-gray-600,
+  #prescription-print-template .border-gray-700,
+  #prescription-print-template .border-gray-800 {
+    border-color: #000 !important;
+  }
+
+  /* Thicken borders slightly for visibility (1px -> 1.5px) */
+  #prescription-print-template .border {
+    border-width: 1.5px !important;
+  }
+  #prescription-print-template .border-b {
+    border-bottom-width: 1.5px !important;
+  }
+  #prescription-print-template .border-t {
+    border-top-width: 1.5px !important;
+  }
+  #prescription-print-template .border-l {
+    border-left-width: 1.5px !important;
+  }
+  #prescription-print-template .border-r {
+    border-right-width: 1.5px !important;
+  }
+  
+  /* Preserve intention of thicker borders (2px -> 2.5px) */
+  #prescription-print-template .border-b-2 {
+    border-bottom-width: 2.5px !important;
+  }
+
+  #standard-prescription-print-template.color-print-template,
+  #standard-prescription-print-template.color-print-template * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  /* Standard template print contrast hardening */
+  #standard-prescription-print-template:not(.color-print-template) {
+    color: #111 !important;
+  }
+
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-300,
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-400,
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-500,
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-600,
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-700,
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-800,
+  #standard-prescription-print-template:not(.color-print-template) .text-gray-900 {
+    color: #111 !important;
+  }
+
+  #standard-prescription-print-template:not(.color-print-template) .font-medium {
+    font-weight: 600 !important;
+  }
+
+  #standard-prescription-print-template:not(.color-print-template) .font-semibold {
+    font-weight: 700 !important;
+  }
+
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-100,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-200,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-300,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-400,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-500,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-600,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-700,
+  #standard-prescription-print-template:not(.color-print-template) .border-gray-800 {
+    border-color: #374151 !important;
+  }
+
+  #standard-prescription-print-template:not(.color-print-template) .opacity-60 {
+    opacity: 0.95 !important;
+    color: #334155 !important;
+  }
+
+  #standard-prescription-print-template .standard-header-logo {
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  /* Doctor-selected typography must win over the legacy print contrast rules. */
+  #prescription-print-template .rx-typography-color.rx-typography-color,
+  #standard-prescription-print-template .rx-typography-color.rx-typography-color {
+    color: var(--rx-typography-color) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  #prescription-print-template .rx-typography-bold.rx-typography-bold,
+  #standard-prescription-print-template .rx-typography-bold.rx-typography-bold {
+    font-weight: 800 !important;
+  }
+
+  .print-measure-root {
+    display: none !important;
+  }
+}

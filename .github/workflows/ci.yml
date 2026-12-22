@@ -1,0 +1,45 @@
+name: V2 release safety
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v2-safety-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source without credentials
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Use Node.js LTS
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Clean locked dependency install
+        run: npm ci
+      - name: Enforce production dependency audit policy
+        run: npm audit --omit=dev --audit-level=high
+      - name: Run focused authentication, migration, backup, licensing, print, and safety tests
+        run: npm test
+      - name: Build production bundle
+        run: npm run build
+      - name: Verify version, headers, CSP, PWA output, and source-map policy
+        run: npm run verify:release-built
+      - name: Verify offline startup and PWA update behavior in isolated Chrome
+        run: npm run verify:pwa-browser
+      - name: Recheck repository secrets and sensitive artifacts
+        run: npm run verify:repository
+
+      # No deploy command and no artifact upload: databases, backups, exports, logs,
+      # recovery material, signing keys, and clinical data must never leave this job.

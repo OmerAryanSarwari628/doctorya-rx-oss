@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/pwa-192x192-v2.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260406" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Doctorya-RX</title>
+  </head>
+  <body>
+    <style>
+      #pre-react-fallback {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+      }
+      #pre-react-fallback .pre-react-fallback-spinner {
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        border: 3px solid #dbeafe;
+        border-top-color: #2563eb;
+        animation: preReactFallbackSpin 1s linear infinite;
+      }
+      @keyframes preReactFallbackSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <div id="pre-react-fallback" role="status" aria-label="Doctorya-RX is loading">
+      <div class="pre-react-fallback-spinner" aria-hidden="true"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

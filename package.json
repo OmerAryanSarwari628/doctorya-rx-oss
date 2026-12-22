@@ -1,0 +1,58 @@
+{
+  "name": "doctorya-rx",
+  "private": true,
+  "license": "MIT",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/run-tests.mjs",
+    "verify:auth": "node scripts/verify-auth-security.mjs",
+    "verify:backup": "node scripts/verify-backup-safety.mjs",
+    "verify:deployment": "node scripts/verify-deployment-security.mjs",
+    "verify:license": "node scripts/verify-license-security.mjs",
+    "verify:migration": "node scripts/verify-migration-compatibility.mjs",
+    "verify:pwa-browser": "node scripts/verify-pwa-browser.mjs",
+    "verify:print-calibration": "node scripts/verify-print-calibration.mjs && node scripts/verify-print-templates.mjs && node scripts/verify-print-rendering.mjs",
+    "verify:print": "node scripts/verify-print-calibration.mjs && node scripts/verify-print-templates.mjs && node scripts/verify-print-rendering.mjs && node scripts/verify-clinical-print.mjs && node scripts/verify-print-release-scope.mjs",
+    "verify:prescription-input": "node scripts/verify-prescription-input.mjs",
+    "verify:release-built": "node scripts/verify-version-metadata.mjs && node scripts/verify-deployment-security.mjs",
+    "verify:repository": "node scripts/verify-repository-safety.mjs",
+    "verify:seed": "node scripts/verify-starter-seed.mjs",
+    "verify:version": "npm run build && node scripts/verify-version-metadata.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "dexie": "^4.4.2",
+    "html-to-image": "^1.11.13",
+    "i18next": "^26.3.4",
+    "idb": "^8.0.3",
+    "lucide-react": "^0.344.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^14.1.3",
+    "react-router-dom": "^7.18.3",
+    "tailwind-merge": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.5.0",
+    "fake-indexeddb": "^6.2.5",
+    "postcss": "^8.5.26",
+    "postcss-import": "^16.1.1",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.2.6",
+    "vite-plugin-pwa": "^1.3.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.9"
+    }
+  }
+}
